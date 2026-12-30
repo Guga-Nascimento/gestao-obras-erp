@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+!.env.producao.example
+test-results/
+playwright-report/
+*.log
+# Captura local de e-mails e backups: nunca versionados.
+.emails/
+backups/

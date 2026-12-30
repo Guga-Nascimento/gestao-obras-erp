@@ -1,0 +1,22 @@
+# Nada de segredos, histórico ou dados locais na imagem.
+.git
+.gitignore
+.gitattributes
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+test-results
+playwright-report
+backups
+.emails
+docs
+e2e
+*.log
+*.dump
+*.sql.gz
+**/*.pem
+**/*.key
+compose.yaml
+compose.producao.yaml

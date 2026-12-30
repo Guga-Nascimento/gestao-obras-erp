@@ -1,0 +1,11 @@
+[Unit]
+Description=Backup diário do banco do Gestão de Obras
+
+[Timer]
+# Todo dia às 03:30 no horário de Brasília (06:30 UTC), fora do horário comercial.
+OnCalendar=*-*-* 06:30:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

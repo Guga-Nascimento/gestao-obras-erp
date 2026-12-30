@@ -1,0 +1,98 @@
+# Produção do Gestão de Obras. Projeto Compose separado do ambiente de desenvolvimento:
+# outro nome, outra rede, outro volume e nenhuma porta de banco publicada.
+#
+#   cp .env.producao.example .env.producao   (e preencha; o arquivo não é versionado)
+#   docker compose -f compose.producao.yaml --env-file .env.producao up -d
+#
+# Serviços:
+#   banco     PostgreSQL 17, só na rede interna (sem porta no host).
+#   migracao  aplica as migrações com o usuário de migração e termina.
+#   app       API + interface, como usuário sem privilégios, publicada só em 127.0.0.1,
+#             para o proxy HTTPS do servidor encaminhar.
+name: gestao-obras-producao
+
+services:
+  banco:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?defina no .env.producao}
+      POSTGRES_DB: ${DB_NAME:-gestao_obras}
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?defina no .env.producao}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?defina no .env.producao}
+    volumes:
+      - banco:/var/lib/postgresql/data
+      - ./docker/producao/initdb:/docker-entrypoint-initdb.d:ro
+    networks: [interna]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d ${DB_NAME:-gestao_obras}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    mem_limit: ${BANCO_MEMORIA:-768m}
+    security_opt: ["no-new-privileges:true"]
+
+  migracao:
+    image: ${IMAGEM:-gestao-obras:local}
+    command: ["node", "apps/api/dist/db/migrate.js"]
+    restart: "no"
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      POSTGRES_HOST: banco
+      POSTGRES_PORT: "5432"
+      DB_NAME: ${DB_NAME:-gestao_obras}
+      # Só a senha de migração; a migração não lê segredos da aplicação.
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?defina no .env.producao}
+    networks: [interna]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      disable: true
+
+  app:
+    image: ${IMAGEM:-gestao-obras:local}
+    restart: unless-stopped
+    depends_on:
+      migracao:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      POSTGRES_HOST: banco
+      POSTGRES_PORT: "5432"
+      DB_NAME: ${DB_NAME:-gestao_obras}
+      # A aplicação só conhece a senha do papel sem privilégios (RLS efetivo).
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?defina no .env.producao}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?defina no .env.producao}
+      WEB_ORIGIN: ${WEB_ORIGIN:?defina o endereço público, ex. https://obras.exemplo.com.br}
+      AUTH_BASE_URL: ${WEB_ORIGIN}
+      CONFIAR_PROXY: ${CONFIAR_PROXY:-true}
+      EXIGIR_EMAIL_VERIFICADO: ${EXIGIR_EMAIL_VERIFICADO:-true}
+      CONVITE_VALIDADE_HORAS: ${CONVITE_VALIDADE_HORAS:-72}
+      EMAIL_TRANSPORTE: ${EMAIL_TRANSPORTE:?use smtp na publicação}
+      EMAIL_REMETENTE: ${EMAIL_REMETENTE:-Gestão de Obras <nao-responda@exemplo.test>}
+      EMAIL_CAPTURA_DIR: /tmp/emails
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SEGURO: ${SMTP_SEGURO:-false}
+      SMTP_USUARIO: ${SMTP_USUARIO:-}
+      SMTP_SENHA: ${SMTP_SENHA:-}
+    ports:
+      # Só na interface local: quem fala com a internet é o proxy HTTPS.
+      - "127.0.0.1:${APP_PORTA:-3080}:3000"
+    networks: [interna]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${APP_MEMORIA:-384m}
+
+networks:
+  interna: {}
+
+volumes:
+  banco: {}

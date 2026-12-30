@@ -1,0 +1,28 @@
+# PostgreSQL local do Gestão de Obras. Projeto Compose isolado: nome, contêiner,
+# volume e porta próprios, sem relação com os demais ambientes Docker da máquina.
+name: gestao-obras
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: gestao-obras-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?execute npm run setup:env}
+      POSTGRES_DB: gestao_obras
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?execute npm run setup:env}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?execute npm run setup:env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-54329}:5432"
+    volumes:
+      - gestao_obras_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d gestao_obras"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  gestao_obras_pgdata:

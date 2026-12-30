@@ -1,0 +1,1017 @@
+/* Identidade visual V4 da CasaDigitalRP.
+   Fonte dos valores: C:\TIC\00-Empresa\Marca\V4\01-fundamentos\paleta\paleta-v3.json (versão 4.0)
+   e tipografia\uso-da-tipografia.txt. Tema claro H7 e tema escuro H8. */
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fontes/Nunito-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --fundo: #fff8f2;
+  --superficie: #ffffff;
+  --texto: #1a1a1a;
+  --texto-suave: #5c4a3f;
+  --laranja: #e8551e;
+  --laranja-texto: #b8400f;
+  --destaque: #ffd9c2;
+  --borda: #edd9c9;
+  --erro: #a3211a;
+  --erro-fundo: #fde8e4;
+  --sombra: 0 1px 2px rgb(92 74 63 / 8%), 0 8px 24px rgb(92 74 63 / 8%);
+  --texto-botao: #1a1a1a;
+  --raio: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #1a1a1a;
+    --superficie: #242424;
+    --texto: #f5f5f5;
+    --texto-suave: #b8b0a8;
+    --laranja: #ff4d00;
+    --laranja-texto: #ff6a26;
+    --destaque: #ffe3a3;
+    --borda: #3a3532;
+    --erro: #ffb4a8;
+    --erro-fundo: #3d1f1b;
+    --sombra: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 30%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--laranja-texto);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.suave {
+  color: var(--texto-suave);
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho-linha {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--texto);
+}
+
+.marca img {
+  height: 40px;
+  width: auto;
+}
+
+.marca-produto {
+  font-weight: 800;
+  font-size: 1rem;
+  padding-left: 12px;
+  border-left: 2px solid var(--laranja);
+  white-space: nowrap;
+}
+
+/* Um logo por tema: o arquivo "claro" no tema claro e o "escuro" no tema escuro. */
+img.logo-claro {
+  display: block;
+}
+
+img.logo-escuro {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  img.logo-claro {
+    display: none;
+  }
+  img.logo-escuro {
+    display: block;
+  }
+}
+
+.navegacao {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.navegacao a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navegacao a:hover {
+  background: var(--fundo);
+}
+
+.navegacao a[aria-current='page'] {
+  background: var(--destaque);
+  color: #1a1a1a;
+}
+
+.conta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.conta-nome {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ---------- Estrutura ---------- */
+
+.pagina {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+  display: grid;
+  gap: 24px;
+}
+
+.pagina-estreita {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  display: grid;
+  gap: 24px;
+}
+
+.titulo-pagina {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.titulo-pagina p {
+  margin-top: 4px;
+}
+
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+
+.cartao > h2 {
+  margin-bottom: 16px;
+}
+
+.entrada-marca {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.entrada-marca img {
+  height: 64px;
+  width: auto;
+}
+
+/* Elemento gráfico da marca: linha fluindo em laranja e âmbar. */
+.fluxo {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--laranja), #ffb347 60%, var(--destaque));
+}
+
+/* ---------- Botões ---------- */
+
+.botao,
+button.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--laranja);
+  /* Regra da marca: texto grafite sobre laranja (branco sobre laranja é proibido). */
+  color: var(--texto-botao);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao:hover {
+  filter: brightness(1.06);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.botao-secundario,
+button.botao-secundario {
+  background: transparent;
+  color: var(--texto);
+  border: 1.5px solid var(--borda);
+  font-weight: 600;
+}
+
+.botao-secundario:hover {
+  background: var(--fundo);
+  filter: none;
+}
+
+.botao-pequeno {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Formulários ---------- */
+
+.formulario {
+  display: grid;
+  gap: 16px;
+}
+
+.grade-campos {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.campo label,
+.rotulo {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea,
+.seletor-empresa {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible,
+.seletor-empresa:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 0;
+  border-color: var(--laranja);
+}
+
+.campo .ajuda {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.campo .erro-campo {
+  font-size: 0.85rem;
+  color: var(--erro);
+  font-weight: 600;
+}
+
+.seletor-empresa {
+  width: auto;
+  max-width: 260px;
+  min-height: 38px;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+
+.opcoes-tipo {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.opcoes-tipo legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.opcao-tipo {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.opcao-tipo:has(input:checked) {
+  border-color: var(--laranja);
+  background: color-mix(in srgb, var(--destaque) 35%, transparent);
+}
+
+.opcao-tipo input {
+  margin-top: 4px;
+  accent-color: var(--laranja);
+}
+
+.opcao-tipo strong {
+  display: block;
+}
+
+.opcao-tipo span {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.aviso-erro {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--erro-fundo);
+  color: var(--erro);
+  font-weight: 600;
+}
+
+/* ---------- Painel ---------- */
+
+.indicadores {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.indicador {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 18px 20px;
+  display: grid;
+  gap: 2px;
+}
+
+.indicador-valor {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicador-rotulo {
+  color: var(--texto-suave);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.indicador-destaque {
+  border-top: 4px solid var(--laranja);
+}
+
+.duas-colunas {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+}
+
+.lista-status {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lista-status li {
+  display: grid;
+  grid-template-columns: 130px 1fr 32px;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.barra {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  overflow: hidden;
+}
+
+.barra > span {
+  display: block;
+  height: 100%;
+  background: var(--laranja);
+  border-radius: 999px;
+}
+
+.lista-status .quantidade {
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tabelas e listas ---------- */
+
+.tabela-rolagem {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  border-bottom: 1.5px solid var(--borda);
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--borda);
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  color: var(--texto);
+}
+
+.etiqueta-execucao {
+  background: var(--destaque);
+  border-color: transparent;
+  color: #1a1a1a;
+}
+
+.etiqueta-empreendimento {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #ffe3a3;
+}
+
+@media (prefers-color-scheme: dark) {
+  .etiqueta-empreendimento {
+    background: #f5f5f5;
+    border-color: #f5f5f5;
+    color: #1a1a1a;
+  }
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filtro {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--borda);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filtro[aria-pressed='true'] {
+  background: var(--destaque);
+  border-color: var(--laranja);
+  color: #1a1a1a;
+}
+
+.vazio {
+  text-align: center;
+  padding: 36px 16px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.lista-empresas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lista-empresas a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--texto);
+  font-weight: 800;
+}
+
+.lista-empresas a:hover {
+  border-color: var(--laranja);
+}
+
+.detalhes {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin: 0;
+}
+
+.detalhes div {
+  display: grid;
+  gap: 2px;
+}
+
+.detalhes dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.detalhes dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.detalhes .largo {
+  grid-column: 1 / -1;
+}
+
+.detalhes .largo dd {
+  font-weight: 400;
+  white-space: pre-wrap;
+}
+
+.carregando {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .marca-produto {
+    display: none;
+  }
+  .navegacao {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
+  .navegacao a {
+    padding: 6px 10px;
+  }
+  .conta {
+    gap: 8px;
+  }
+  .seletor-empresa {
+    max-width: 100%;
+  }
+  .lista-status li {
+    grid-template-columns: 110px 1fr 28px;
+  }
+}
+
+/* ---------- Orçamento ---------- */
+
+.orc-etapas {
+  display: grid;
+  gap: 16px;
+}
+
+.orc-etapa {
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 16px;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.orc-etapa legend {
+  font-weight: 800;
+  padding: 0 8px;
+  color: var(--laranja-texto);
+}
+
+.orc-etapa h3 {
+  font-size: 1.05rem;
+}
+
+.orc-etapa-topo {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.orc-tabela td {
+  padding: 8px;
+}
+
+.orc-tabela input {
+  width: 100%;
+  min-width: 90px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--borda);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.orc-tabela td:first-child input {
+  min-width: 200px;
+}
+
+.orc-tabela input.curto {
+  min-width: 70px;
+}
+
+.orc-tabela input:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 0;
+  border-color: var(--laranja);
+}
+
+.numero,
+th.numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.forte {
+  font-weight: 800;
+}
+
+.orc-tabela tfoot td {
+  border-top: 1.5px solid var(--borda);
+  border-bottom: 0;
+}
+
+.orc-subtotal-rotulo {
+  float: right;
+  font-weight: 600;
+  color: var(--texto-suave);
+  line-height: 36px;
+}
+
+.orc-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.orc-total {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.orc-total strong {
+  display: inline-block;
+  margin-left: 12px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.etiqueta-vigente {
+  background: var(--laranja);
+  border-color: var(--laranja);
+  color: #1a1a1a;
+}
+
+.etiqueta-rascunho {
+  background: var(--destaque);
+  border-color: transparent;
+  color: #1a1a1a;
+}
+
+.aviso-sucesso {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--destaque) 45%, transparent);
+  font-weight: 600;
+}
+
+/* ---------- Compras: fornecedores, solicitações e comparativo ---------- */
+
+.opcao-linha {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.opcao-linha input,
+.marcador {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  margin-top: 2px;
+  accent-color: var(--laranja);
+}
+
+.orc-tabela input.marcador {
+  width: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+}
+
+.orc-tabela input:disabled {
+  opacity: 0.55;
+}
+
+.aviso-atencao {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--laranja);
+  background: color-mix(in srgb, var(--destaque) 45%, transparent);
+}
+
+.destaque-selecao {
+  border-top: 4px solid var(--laranja);
+}
+
+.comparativo th[scope='row'] {
+  text-align: left;
+  font-weight: 600;
+  color: var(--texto);
+  font-size: 0.95rem;
+  white-space: normal;
+  min-width: 180px;
+  border-bottom: 1px solid var(--borda);
+  padding: 12px;
+}
+
+.comparativo thead th {
+  vertical-align: bottom;
+  min-width: 150px;
+}
+
+.comparativo thead th .etiqueta {
+  margin-left: 6px;
+  margin-top: 4px;
+}
+
+.comp-fornecedor {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--texto);
+  white-space: normal;
+}
+
+.comp-detalhe {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.comp-aviso {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--laranja-texto);
+  white-space: normal;
+}
+
+.comp-pendente {
+  background: color-mix(in srgb, var(--destaque) 30%, transparent);
+}
+
+.comparativo tfoot tr:first-child th,
+.comparativo tfoot tr:first-child td {
+  border-top: 1.5px solid var(--borda);
+}
+
+.comp-forte th[scope='row'],
+.comp-forte td {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.comp-acoes {
+  justify-content: flex-end;
+}
+
+.historico {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.historico li {
+  display: grid;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 3px solid var(--borda);
+  overflow-wrap: anywhere;
+}
+
+.historico li span:first-child {
+  font-size: 0.85rem;
+}
+
+/* ---------- Pedidos e recebimentos ---------- */
+
+.linha-estornada td {
+  color: var(--texto-suave);
+}
+
+.linha-estornada td:nth-child(3) {
+  text-decoration: line-through;
+}
+
+/* ---------- Financeiro ---------- */
+
+.abas {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1.5px solid var(--borda);
+  flex-wrap: wrap;
+}
+
+.abas a {
+  padding: 10px 16px;
+  border-radius: 10px 10px 0 0;
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px;
+}
+
+.abas a:hover {
+  background: var(--superficie);
+}
+
+.abas a[aria-current='page'] {
+  border-bottom-color: var(--laranja);
+  font-weight: 800;
+}
+
+.etiqueta-atraso {
+  background: var(--erro-fundo);
+  border-color: transparent;
+  color: var(--erro);
+}
+
+.indicador-valor.menor {
+  font-size: 1.6rem;
+}
+
+/* ---------- Contratos e medições ---------- */
+
+.barra-avanco {
+  display: block;
+  min-width: 90px;
+  margin-bottom: 4px;
+}
+
+.linha-cancelada td {
+  color: var(--texto-suave);
+}
+
+/* Nenhum bloco da página passa da largura da tela: tabelas largas rolam dentro do próprio quadro. */
+.pagina > *,
+.pagina-estreita > * {
+  min-width: 0;
+}

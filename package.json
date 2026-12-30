@@ -1,0 +1,37 @@
+{
+  "name": "gestao-obras",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "setup:env": "node scripts/setup-env.mjs",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run migrate -w @gestao-obras/api",
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test -w @gestao-obras/api",
+    "test:e2e": "playwright test",
+    "capturas:atualizar": "node scripts/atualizar-capturas.mjs",
+    "producao:imagem": "docker build -f docker/producao/Dockerfile -t gestao-obras:local .",
+    "producao:imagem-arm64": "docker buildx build --platform linux/arm64 -f docker/producao/Dockerfile -t gestao-obras:local-arm64 --load ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.0",
+    "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.2"
+  }
+}
